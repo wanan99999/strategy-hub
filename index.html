@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="策略汇总">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/app.css?v=2">
+<link rel="stylesheet" href="assets/app.css?v=3">
 </head>
 <body>
 <div id="app">
@@ -24,9 +24,12 @@
         <h1>策略汇总</h1>
         <p id="checked">正在读取各板块的最新数据…</p>
       </div>
-      <button class="icon-btn" id="refresh" aria-label="刷新数据">
+      <div class="top-act">
+        <a class="jump-btn" href="https://wanan99999.github.io/market-hub/" title="打开市场看板"><span>市场看板</span><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+        <button class="icon-btn" id="refresh" aria-label="刷新数据">
         <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>
       </button>
+      </div>
     </header>
     <div class="cards">
       <article class="card" data-go="quant" id="c-quant">
