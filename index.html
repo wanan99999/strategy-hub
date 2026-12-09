@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>策略汇总</title>
+<meta name="description" content="量化策略库、理论研究、行业研究三个板块的入口与最新动态">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<style>
+  .boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; align-items: stretch }
+  .board { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 20px; display: grid; gap: 14px; align-content: start; min-width: 0 }
+  .board .bh { display: flex; align-items: center; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap }
+  .board .bh h2 { display: flex; align-items: center; gap: 10px }
+  .board .ico { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; color: #fff; flex: none }
+  .board .ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+  .board .desc { margin: 0; color: var(--ink-2); font-size: 14px }
+  .board .nums { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; color: var(--ink-2) }
+  .board .nums b { font-family: var(--f-mono); font-size: 22px; color: var(--ink); margin-right: 3px; font-weight: 500 }
+  .board ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 }
+  .board li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0; border-top: 1px solid var(--rule); font-size: 14px; min-width: 0 }
+  .board li a { color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0 }
+  .board li .r { font-family: var(--f-mono); font-size: 13px; white-space: nowrap; flex: none }
+  .board .sub-h { font-size: 12.5px; color: var(--ink-3); margin: 0 }
+  .board .go { justify-self: start; display: inline-flex; align-items: center; gap: 6px; background: var(--accent); color: #fff; padding: 7px 16px; border-radius: 999px; font-size: 14px; font-weight: 500 }
+  .board .go:hover { text-decoration: none; filter: brightness(1.08) }
+  .board.off { background: transparent; border-style: dashed; grid-column: 1 / -1; grid-template-columns: auto 1fr auto; align-items: center; padding: 14px 20px }
+  @media (max-width: 640px) { .board.off { grid-template-columns: minmax(0, 1fr) } }
+  .board.off > .pill { justify-self: start }
+  .q .ico { background: #5b45a8 } .t .ico { background: #1b3a72 } .i .ico { background: #8b8f96 }
+  .skel { height: 120px; border-radius: 8px; background: linear-gradient(90deg, var(--chip), var(--bg), var(--chip)); background-size: 200% 100%; animation: sk 1.2s infinite }
+  @keyframes sk { to { background-position: -200% 0 } }
+  @media (prefers-reduced-motion: reduce) { .skel { animation: none } }
+</style>
+</head>
+<body>
+<header class="top"><div class="bar"><a class="brand" href="./">策略汇总</a>
+<nav><a href="https://wanan99999.github.io/quant-strategies/">量化策略库</a><a href="https://wanan99999.github.io/theory-research/">理论研究</a><span style="color:var(--ink-3)">行业研究 · 筹备中</span></nav></div></header>
+<main class="wrap">
+  <header class="intro">
+    <h1>策略汇总</h1>
+    <p class="lede">三个板块：能直接执行的<b>量化策略</b>、用数据检验市场说法的<b>理论研究</b>、以及正在筹备的<b>行业研究</b>。数据直接读取各网站，网站更新后这里自动显示最新内容。</p>
+  </header>
+  <div class="boards">
+    <section class="board q" id="b-quant">
+      <div class="bh"><h2><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7M17 15l2 2 3-4"/></svg></span>量化策略库</h2><span class="note" id="q-upd"></span></div>
+      <p class="desc">股息率、趋势、消息股三类策略：规则说明、回测报告、聚宽代码，卡片上有近一周 / 月 / 年收益。</p>
+      <div class="skel" id="q-body"></div>
+      <a class="go" href="https://wanan99999.github.io/quant-strategies/">进入量化策略库 →</a>
+    </section>
+    <section class="board t" id="b-theory">
+      <div class="bh"><h2><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 14h9"/></svg></span>理论研究</h2><span class="note" id="t-upd"></span></div>
+      <p class="desc">「放水后要跌」「大跌后反弹」「金叉买入」等常见说法，逐一用 A 股历史数据检验是否成立。</p>
+      <div class="skel" id="t-body"></div>
+      <a class="go" href="https://wanan99999.github.io/theory-research/">进入理论研究 →</a>
+    </section>
+    <section class="board i off" id="b-industry">
+      <div class="bh"><h2><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l5 3V9l5 3V5h4v16"/></svg></span>行业研究</h2></div>
+      <p class="desc">行业景气、产业链与龙头梳理。内容完成后会在这里汇总。</p>
+      <span class="pill neu">筹备中</span>
+    </section>
+  </div>
+</main>
+<footer class="foot"><div class="wrap-f">仅供研究参考，不构成投资建议</div></footer>
+<script>
+(function () {
+  var BASE = 'https://wanan99999.github.io/';
+  function get(u) { return fetch(u + (u.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pc(v) { if (v == null) return '—'; var x = v * 100; return '<span class="' + (x > 0 ? 'up' : x < 0 ? 'down' : '') + '">' + (x > 0 ? '+' : '') + x.toFixed(1) + '%</span>'; }
+  function fill(id, h) { var e = document.getElementById(id); e.classList.remove('skel'); e.innerHTML = h; }
+  function fail(id, site) { fill(id, '<p class="note">暂时读不到' + site + '的数据，可直接进入网站查看。</p>'); }
+
+  // 量化策略库：strategies.json + 每晚本机计算的近一年收益
+  Promise.all([get(BASE + 'quant-strategies/strategies.json'),
+               get(BASE + 'signal-monitor/data/lib_returns.json').catch(function () { return null; })])
+    .then(function (r) {
+      var j = r[0], all = j.strategies || [], rets = (r[1] && r[1].items) || {};
+      var cats = (j.cats || []).map(function (c) {
+        return '<span><b>' + all.filter(function (s) { return s.cat === c.id; }).length + '</b>' + esc(c.name) + '</span>';
+      }).join('');
+      var top = all.filter(function (s) { return rets[s.slug] && rets[s.slug].y != null; })
+        .sort(function (a, b) { return rets[b.slug].y - rets[a.slug].y; }).slice(0, 4);
+      var h = '<div class="nums"><span><b>' + all.length + '</b>个策略</span>' + cats + '</div>';
+      if (top.length) {
+        h += '<div><p class="sub-h">近一年收益最高</p><ul>' + top.map(function (s) {
+          return '<li><a href="' + BASE + 'quant-strategies/s/' + esc(s.slug) + '.html">' + esc(s.title) + '</a><span class="r">' + pc(rets[s.slug].y) + '</span></li>';
+        }).join('') + '</ul></div>';
+      }
+      fill('q-body', h);
+      if (r[1] && r[1].asof) document.getElementById('q-upd').textContent = '收益更新于 ' + r[1].asof;
+    }).catch(function () { fail('q-body', '量化策略库'); });
+
+  // 理论研究：studies.json
+  get(BASE + 'theory-research/studies.json').then(function (j) {
+    var it = j.items || [], cls = { '成立': 'good', '部分成立': 'warn', '不成立': 'bad' };
+    var cnt = ['成立', '部分成立', '不成立'].map(function (v) {
+      var n = it.filter(function (s) { return s.verdict === v; }).length;
+      return n ? '<span><span class="pill ' + cls[v] + '">' + v + '</span> ' + n + '</span>' : '';
+    }).join('');
+    var h = '<div class="nums"><span><b>' + it.length + '</b>项研究</span>' + cnt + '</div>' +
+      '<div><p class="sub-h">最新研究</p><ul>' + it.slice(0, 4).map(function (s) {
+        return '<li><a href="' + BASE + 'theory-research/' + esc(s.url) + '">' + esc(s.title) + '</a><span class="pill ' + cls[s.verdict] + '">' + esc(s.verdict) + '</span></li>';
+      }).join('') + '</ul></div>';
+    fill('t-body', h);
+    if (j.updated) document.getElementById('t-upd').textContent = '更新于 ' + j.updated;
+  }).catch(function () { fail('t-body', '理论研究'); });
+})();
+</script>
+</body>
+</html>
