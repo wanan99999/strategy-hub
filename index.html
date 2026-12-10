@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="策略汇总">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/app.css?v=3">
+<link rel="stylesheet" href="assets/app.css?v=4">
 </head>
 <body>
 <div id="app">
@@ -33,18 +33,15 @@
     </header>
     <div class="cards">
       <article class="card" data-go="quant" id="c-quant">
-        <div class="card-h"><span class="tag t-quant">量化策略库</span><span class="when"></span></div>
+        <div class="card-h"><h2 class="ch"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7M15 16l2 2 4-5"/></svg>量化策略库</h2><span class="when"></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
         <div class="card-b skeleton"></div>
       </article>
       <article class="card" data-go="theory" id="c-theory">
-        <div class="card-h"><span class="tag t-theory">理论研究</span><span class="when"></span></div>
+        <div class="card-h"><h2 class="ch"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 14h9"/></svg>理论研究</h2><span class="when"></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
         <div class="card-b skeleton"></div>
       </article>
-      <article class="card off" id="c-industry">
-        <div class="card-h"><span class="tag t-industry">行业研究</span><span class="when">筹备中</span></div>
-        <div class="card-b"><p class="muted" style="margin:0">行业景气、产业链与龙头梳理。内容完成后会在这里汇总。</p></div>
-      </article>
-      <p class="foot">内容直接来自各网站，网站更新后这里自动显示最新内容。<br>点卡片或底部标签进入对应板块，再点一次当前标签可回到该板块首页。</p>
+      <article class="card off" id="c-industry"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l5 3V9l5 3V5h4v16"/></svg><span><b>行业研究</b>行业景气、产业链与龙头梳理</span><i>筹备中</i></article>
+      <p class="foot">内容直接来自各网站，网站更新后这里自动显示最新内容。<br>再点一次当前标签可回到该板块首页。</p>
     </div>
   </section>
   <section class="view site" id="v-quant"></section>
@@ -92,13 +89,14 @@
       .then(function (r) {
         var j = r[0], all = j.strategies || [], rets = (r[1] && r[1].items) || {};
         var cats = (j.cats || []).map(function (c) {
-          return '<span><b>' + all.filter(function (s) { return s.cat === c.id; }).length + '</b>' + esc(c.name) + '</span>';
+          return '<span><b>' + all.filter(function (s) { return s.cat === c.id; }).length + '</b>' + esc(c.name).replace('策略', '') + '</span>';
         }).join('');
         var top = all.filter(function (s) { return rets[s.slug] && rets[s.slug].y != null; })
           .sort(function (a, b) { return rets[b.slug].y - rets[a.slug].y; }).slice(0, 4);
-        var h = '<div class="nums"><span><b>' + all.length + '</b>个策略</span>' + cats + '</div>';
+        var h = '<div class="stats"><span><b>' + all.length + '</b>全部</span>' + cats + '</div>';
         if (top.length) h += '<p class="sub-h">近一年收益最高</p><ul class="lst">' + top.map(function (s) {
-          return '<li><a data-open="quant" href="' + SITES.quant + 's/' + esc(s.slug) + '.html">' + esc(s.title) + '</a><span class="r">' + pc(rets[s.slug].y) + '</span></li>';
+          var y = rets[s.slug].y;
+          return '<li><a data-open="quant" href="' + SITES.quant + 's/' + esc(s.slug) + '.html">' + esc(s.title) + '</a><span class="r">' + pc(y) + '</span></li>';
         }).join('') + '</ul>';
         setCard('quant', r[1] && r[1].asof ? '收益 ' + r[1].asof : '', h);
       }).catch(function () { fail('quant', '量化策略库'); });
@@ -106,11 +104,10 @@
   function loadTheory() {
     return get(SITES.theory + 'studies.json').then(function (j) {
       var it = j.items || [], cls = { '成立': 'good', '部分成立': 'warn', '不成立': 'bad' };
-      var cnt = ['成立', '部分成立', '不成立'].map(function (v) {
-        var n = it.filter(function (s) { return s.verdict === v; }).length;
-        return n ? '<span><b>' + n + '</b>' + v + '</span>' : '';
-      }).join('');
-      var h = '<div class="nums"><span><b>' + it.length + '</b>项研究</span>' + cnt + '</div>' +
+      var vs = ['成立', '部分成立', '不成立'].map(function (v) { return [v, it.filter(function (s) { return s.verdict === v; }).length]; });
+      var seg = vs.map(function (x) { return x[1] ? '<i class="' + cls[x[0]] + '" style="flex:' + x[1] + '"></i>' : ''; }).join('');
+      var leg = vs.map(function (x) { return x[1] ? '<span class="' + cls[x[0]] + '"><b>' + x[1] + '</b>' + x[0] + '</span>' : ''; }).join('');
+      var h = '<div class="vbar-wrap"><div class="vtot"><b>' + it.length + '</b>项研究</div><div class="vbar">' + seg + '</div><div class="vleg">' + leg + '</div></div>' +
         '<p class="sub-h">最新研究</p><ul class="lst">' + it.slice(0, 4).map(function (s) {
           return '<li><a data-open="theory" href="' + SITES.theory + esc(s.url) + '">' + esc(s.title) + '</a><span class="vd ' + cls[s.verdict] + '">' + esc(s.verdict) + '</span></li>';
         }).join('') + '</ul>';
@@ -122,7 +119,7 @@
     return Promise.all([loadQuant(), loadTheory()]).then(function () {
       btn.classList.remove('spin');
       var d = new Date();
-      $('checked').textContent = '量化策略 · 理论研究 · 行业研究　' + (d.getMonth() + 1) + '/' + d.getDate() + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ' 已刷新';
+      $('checked').textContent = '已同步 · ' + (d.getMonth() + 1) + '/' + d.getDate() + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ' 已刷新';
     });
   }
 

@@ -105,3 +105,51 @@ ul.pts li{margin:3px 0;font-size:14px}
 .jump-btn{display:inline-flex;align-items:center;gap:2px;height:34px;padding:0 8px 0 13px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.5px;white-space:nowrap}
 .jump-btn:active{background:rgba(255,255,255,.24)}
 .jump-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== 美化预览（叠加在 app.css 之上） ===== */
+:root{--line:#e8ecf2;--card-sh:0 1px 2px rgba(15,35,72,.06),0 6px 16px -6px rgba(15,35,72,.10)}
+@media (prefers-color-scheme:dark){:root{--line:#223047;--card-sh:0 1px 2px rgba(0,0,0,.3)}}
+::selection{background:rgba(42,120,214,.22)}
+.hub-top{background:var(--navy);padding-bottom:40px}
+.hub-top h1{font-size:20px;letter-spacing:.5px}
+.hub-top p{font-size:12px;opacity:.6}
+.cards{gap:10px}
+.card{border:0;border-radius:16px;padding:14px 16px 12px;box-shadow:var(--card-sh)}
+@media (prefers-color-scheme:dark){.card{border:1px solid var(--line)}}
+.card-h{gap:8px;margin-bottom:12px}
+.ch{flex:1;display:flex;align-items:center;gap:7px;margin:0;font-size:15px;font-weight:650}
+.ch svg{width:18px;height:18px;fill:none;stroke:var(--navy2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-color-scheme:dark){.ch svg{stroke:#8fb0ea}}
+.when{font-variant-numeric:tabular-nums}
+.chev{width:16px;height:16px;fill:none;stroke:var(--sub);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.5;margin-right:-4px}
+
+/* 数字条：四格等分 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 4px}
+.stats span{font-size:12px;color:var(--sub);display:flex;flex-direction:column;white-space:nowrap}
+.stats span+span{border-left:1px solid var(--line);padding-left:12px}
+.stats b{font-size:22px;color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums;line-height:1.25}
+.sub-h{margin:14px 0 2px;font-size:12px}
+
+.lst li{border-top:1px solid var(--line);padding:9px 0}
+
+/* 研究结论：比例条 */
+.vbar-wrap{margin-bottom:4px}
+.vtot{font-size:12px;color:var(--sub)}
+.vtot b{font-size:22px;color:var(--ink);font-weight:650;margin-right:4px;font-variant-numeric:tabular-nums}
+.vbar{display:flex;gap:2px;height:8px;margin:8px 0 6px;border-radius:4px;overflow:hidden}
+.vbar i{display:block;height:100%}
+.vbar .good{background:#169b62}.vbar .warn{background:#e8952e}.vbar .bad{background:#d9302c}
+.vleg{display:flex;gap:16px;font-size:12px;color:var(--sub)}
+.vleg span{display:flex;align-items:center;gap:5px}
+.vleg span::before{content:"";width:8px;height:8px;border-radius:2px}
+.vleg .good::before{background:#169b62}.vleg .warn::before{background:#e8952e}.vleg .bad::before{background:#d9302c}
+.vleg b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.vd{border-radius:6px}
+
+/* 行业研究：筹备中压成一行 */
+.card.off{display:flex;align-items:center;gap:12px;padding:12px 16px;background:transparent;border:1px dashed #cfd6e2;box-shadow:none;color:var(--sub);font-size:12.5px}
+@media (prefers-color-scheme:dark){.card.off{border-color:var(--line)}}
+.card.off svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.card.off span{flex:1;display:flex;flex-direction:column}
+.card.off b{color:var(--ink);font-size:14px;font-weight:600}
+.card.off i{font-style:normal;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 8px}
