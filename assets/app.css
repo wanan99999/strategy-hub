@@ -153,3 +153,5 @@ ul.pts li{margin:3px 0;font-size:14px}
 .card.off span{flex:1;display:flex;flex-direction:column}
 .card.off b{color:var(--ink);font-size:14px;font-weight:600}
 .card.off i{font-style:normal;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 8px}
+
+.vd.cat{background:rgba(120,120,128,.12);color:var(--sub);font-weight:500}

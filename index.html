@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="策略汇总">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/app.css?v=4">
+<link rel="stylesheet" href="assets/app.css?v=5">
 </head>
 <body>
 <div id="app">
@@ -103,13 +103,12 @@
   }
   function loadTheory() {
     return get(SITES.theory + 'studies.json').then(function (j) {
-      var it = j.items || [], cls = { '成立': 'good', '部分成立': 'warn', '不成立': 'bad' };
-      var vs = ['成立', '部分成立', '不成立'].map(function (v) { return [v, it.filter(function (s) { return s.verdict === v; }).length]; });
-      var seg = vs.map(function (x) { return x[1] ? '<i class="' + cls[x[0]] + '" style="flex:' + x[1] + '"></i>' : ''; }).join('');
-      var leg = vs.map(function (x) { return x[1] ? '<span class="' + cls[x[0]] + '"><b>' + x[1] + '</b>' + x[0] + '</span>' : ''; }).join('');
-      var h = '<div class="vbar-wrap"><div class="vtot"><b>' + it.length + '</b>项研究</div><div class="vbar">' + seg + '</div><div class="vleg">' + leg + '</div></div>' +
+      var it = j.items || [], CN = { index: '指数', stock: '个股', sector: '行业' };
+      var h = '<div class="stats" style="grid-template-columns:repeat(3,1fr)">' + ['index', 'stock', 'sector'].map(function (c) {
+          return '<span><b>' + it.filter(function (s) { return s.cat === c; }).length + '</b>' + CN[c] + '</span>';
+        }).join('') + '</div>' +
         '<p class="sub-h">最新研究</p><ul class="lst">' + it.slice(0, 4).map(function (s) {
-          return '<li><a data-open="theory" href="' + SITES.theory + esc(s.url) + '">' + esc(s.title) + '</a><span class="vd ' + cls[s.verdict] + '">' + esc(s.verdict) + '</span></li>';
+          return '<li><a data-open="theory" href="' + SITES.theory + esc(s.url) + '">' + esc(s.title) + '</a><span class="vd cat">' + (CN[s.cat] || '') + '</span></li>';
         }).join('') + '</ul>';
       setCard('theory', j.updated ? '更新 ' + String(j.updated).slice(0, 10) : '', h);
     }).catch(function () { fail('theory', '理论研究'); });
