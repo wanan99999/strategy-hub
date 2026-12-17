@@ -40,19 +40,16 @@
         <div class="card-h"><h2 class="ch"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 14h9"/></svg>理论研究</h2><span class="when"></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
         <div class="card-b skeleton"></div>
       </article>
-      <article class="card off" id="c-industry"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l5 3V9l5 3V5h4v16"/></svg><span><b>行业研究</b>行业景气、产业链与龙头梳理</span><i>筹备中</i></article>
+      <article class="card" data-go="industry" id="c-industry">
+        <div class="card-h"><h2 class="ch"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l5 3V9l5 3V5h4v16"/></svg>行业产业链</h2><span class="when"></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+        <div class="card-b skeleton"></div>
+      </article>
       <p class="foot">内容直接来自各网站，网站更新后这里自动显示最新内容。<br>再点一次当前标签可回到该板块首页。</p>
     </div>
   </section>
   <section class="view site" id="v-quant"></section>
   <section class="view site" id="v-theory"></section>
-  <section class="view" id="v-industry">
-    <div class="empty">
-      <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l5 3V9l5 3V5h4v16"/></svg>
-      <h2>行业研究 · 筹备中</h2>
-      <p>行业景气、产业链与龙头梳理。<br>做好后会放在这个标签里。</p>
-    </div>
-  </section>
+  <section class="view site" id="v-industry"></section>
 </main>
 
 <nav class="tabbar" id="tabbar">
@@ -66,7 +63,7 @@
 <script>
 (function () {
   var BASE = 'https://wanan99999.github.io/';
-  var SITES = { quant: BASE + 'quant-strategies/', theory: BASE + 'theory-research/' };
+  var SITES = { quant: BASE + 'quant-strategies/', theory: BASE + 'theory-research/', industry: BASE + 'industry-chain/' };
   var TABS = ['home', 'quant', 'theory', 'industry'];
   var STALE_MS = 30 * 60 * 1000;
   var frames = {};
@@ -113,9 +110,28 @@
       setCard('theory', j.updated ? '更新 ' + String(j.updated).slice(0, 10) : '', h);
     }).catch(function () { fail('theory', '理论研究'); });
   }
+  function loadIndustry() {
+    var I = SITES.industry;
+    return Promise.all([get(I + 'data/industries/index.json'), get(I + 'data/companies.json'),
+                        get(I + 'data/quotes.json').catch(function () { return null; })])
+      .then(function (r) {
+        var list = r[0] || [], comp = r[1] || {}, ks = Object.keys(comp).filter(function (k) { return k.charAt(0) !== '_'; });
+        var nA = ks.filter(function (k) { return comp[k].market === 'A'; }).length;
+        return Promise.all(list.map(function (x) { return get(I + 'data/industries/' + x.id + '.json').catch(function () { return null; }); }))
+          .then(function (inds) {
+            var h = '<div class="stats" style="grid-template-columns:repeat(3,1fr)"><span><b>' + list.length + '</b>行业</span><span><b>' + ks.length + '</b>公司</span><span><b>' + nA + '</b>A股</span></div>' +
+              '<p class="sub-h">已收录行业</p><ul class="lst">' + list.map(function (x, i) {
+                var d = inds[i], n = 0;
+                if (d) d.chain.forEach(function (st) { st.groups.forEach(function (g) { n += g.segments.length; }); });
+                return '<li><a data-open="industry" href="' + I + '#' + esc(x.id) + '">' + esc(x.name) + '</a><span class="vd cat">' + (n ? n + ' 个环节' : '') + '</span></li>';
+              }).join('') + '</ul>';
+            setCard('industry', r[2] && r[2].asof ? '行情 ' + r[2].asof : '', h);
+          });
+      }).catch(function () { fail('industry', '行业产业链'); });
+  }
   function loadAll() {
     var btn = $('refresh'); btn.classList.add('spin');
-    return Promise.all([loadQuant(), loadTheory()]).then(function () {
+    return Promise.all([loadQuant(), loadTheory(), loadIndustry()]).then(function () {
       btn.classList.remove('spin');
       var d = new Date();
       $('checked').textContent = '已同步 · ' + (d.getMonth() + 1) + '/' + d.getDate() + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ' 已刷新';
@@ -123,7 +139,7 @@
   }
 
   // ---------- 标签页 + 内嵌网站 ----------
-  function fresh(u) { return u + (u.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(); }
+  function fresh(u) { var i = u.indexOf('#'), h = i < 0 ? '' : u.slice(i), b = i < 0 ? u : u.slice(0, i); return b + (b.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now() + h; }   // 查询串放在 # 前面，保留子站的页内路由
   function openFrame(tab, url) {
     var v = $('v-' + tab);
     if (!frames[tab]) {
